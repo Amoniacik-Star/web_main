@@ -103,15 +103,43 @@ p,.lead{font-size:17px;line-height:1.5}
 @media(max-width:790px){.wide{width:86%}#path{padding-inline:0}.wide .project{padding:11px 0}.social{margin:18px 0 30px}.wide h2{font-size:clamp(34px,8vw,50px)}}
 @media(max-width:620px){.stop{font-size:0}.stop[aria-current=true]{font-size:14px}.stop:first-of-type{align-items:center}.stop:last-child{justify-items:end}.stop i{width:100%}.stop i:after{width:36px;height:36px;inset:auto;top:5px;left:calc(50% - 19px)}.stop{display:flex;flex-direction:column;align-items:center;min-width:0;white-space:nowrap}.stop:first-of-type{padding-left:0}.stop:last-child{align-items:center}.stop:last-child[aria-current=true]{text-indent:-20px}.stop:first-of-type[aria-current=true]{text-indent:8px}}
 @media(max-height:740px){.wide .project{padding:9px 0}.wide h2{font-size:40px;margin-bottom:12px}.wide .project b{font-size:21px}}
-</style><style>.langs{display:flex;align-items:center;font-size:14px;letter-spacing:1px;color:#c2cbd1}.langs span{color:#c6a57588}.langs a{padding:10px 6px}html[lang=en] .node[data-id=vyvoj] span{font-size:17px}html[lang=sk] #sk,html[lang=en] #en{color:#ffdc9b;text-decoration:underline;text-underline-offset:6px}header{gap:1vw}header nav{gap:clamp(15px,2vw,32px)}@media(max-width:1110px){header nav{display:none}header .outline{margin-left:auto}}@media(max-width:790px){header{margin-inline:4vw}.motion{right:auto;left:calc(4vw + 98px)}header .outline{font-size:13px;padding:8px 12px}.langs a{padding-inline:4px}}@media(max-width:510px){header .outline{font-size:0;gap:0;padding:10px}.motion{left:auto;right:calc(4vw + 127px)}header .langs{margin-left:8px}}@media(max-width:365px){.motion{right:calc(4vw + 121px)}}@media(min-width:791px) and (max-width:1060px){.node span{font-size:16px}}</style><div id="sky"></div><div class="veil"></div><div id="dust" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute"><symbol id="sun" viewBox="0 0 80 80"><path d="M40 0L45 33L66 14L47 35L80 40L47 45L66 66L45 47L40 80L35 47L14 66L33 45L0 40L33 35L14 14L35 33Z"/><circle cx="40" cy="40" r="25" stroke="#efcb86" fill="none"/></symbol></svg>
+</style><style>.langs{display:flex;align-items:center;font-size:14px;letter-spacing:1px;color:#c2cbd1}.langs span{color:#c6a57588}.langs a{padding:10px 6px}html[lang=en] .node[data-id=vyvoj] span{font-size:17px}html[lang=sk] #sk,html[lang=en] #en{color:#ffdc9b;text-decoration:underline;text-underline-offset:6px}header{gap:1vw}header nav{gap:clamp(15px,2vw,32px)}@media(max-width:1110px){header nav{display:none}header .outline{margin-left:auto}}@media(max-width:790px){header{margin-inline:4vw}.motion{right:auto;left:calc(4vw + 98px)}header .outline{font-size:13px;padding:8px 12px}.langs a{padding-inline:4px}}@media(max-width:510px){header .outline{font-size:0;gap:0;padding:10px}.motion{left:auto;right:calc(4vw + 127px)}header .langs{margin-left:8px}}@media(max-width:365px){.motion{right:calc(4vw + 121px)}}@media(min-width:791px) and (max-width:1060px){.node span{font-size:16px}}</style><div id="sky"></div><div class="veil"></div><style>#firstSky{position:fixed;inset:0;background:linear-gradient(90deg,#050e1be6,transparent 68%),linear-gradient(0deg,#07121e,transparent 16%,transparent 80%,#050e1b90),var(--bg) center 61%/cover;pointer-events:none;opacity:0;transition:opacity 1.15s ease}
+body.home #firstSky{opacity:1}
+#intro{display:grid;grid-template-columns:47% 53%;width:89%;margin:auto;align-items:center}
+#intro .copy{margin:0;width:100%;padding:0}
+#intro h1{font:400 clamp(58px,min(7.1vw,11.4vh),136px)/.99 Georgia,serif;letter-spacing:-.05em;margin:clamp(14px,2.4vh,30px) 0 clamp(20px,4vh,56px)}
+#intro h1 span{font-style:normal;color:#efd29d}
+#intro .lead{max-width:40ch;font-size:clamp(16px,min(1.38vw,2.45vh),25px)}
+#intro .actions{margin-top:clamp(18px,3.8vh,44px)}
+#intro .actions button{border-radius:7px;padding:13px 22px}
+#intro .actions .primary{background:#ecc989}
+#intro .actions .outline{background:#04101a88}
+.coords{display:flex;align-items:center;gap:14px;color:#ffdfab;font-size:clamp(14px,1.08vw,20px);margin-top:clamp(18px,4.7vh,65px);font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000}
+#starmap{position:relative;transform:translateX(-3%)}
+#intro .map{width:min(82%,61vh,790px);margin:0 auto 5vh}
+#intro .node svg{width:clamp(48px,min(4.7vw,8vh),90px);padding:clamp(10px,1.1vw,22px)}
+#intro .node span{font:clamp(17px,1.58vw,31px) Georgia,serif;top:calc(100% + 15px);text-shadow:0 1px 3px #000,0 1px 12px #020e1a,0 0 16px #020e1a}
+#intro .secret svg{width:clamp(56px,6.3vw,124px)}
+#firstSky i{position:absolute;background:radial-gradient(closest-side,#fff 5%,#ffe4a3 30%,#f6c97100 100%);width:var(--size);height:var(--size);animation:glint var(--speed) ease-in-out infinite;animation-delay:var(--offset);filter:drop-shadow(0 0 5px #ffc66a)}
+#firstSky i:before,#firstSky i:after{content:'';position:absolute;inset:-110% 42%;background:linear-gradient(transparent,#fff6cf,transparent)}
+#firstSky i:after{transform:rotate(90deg)}
+@keyframes glint{0%,55%,100%{opacity:.22;transform:scale(.44)}73%{opacity:1;transform:scale(1.18)}84%{opacity:.5;transform:scale(.8)}}
+#intro .chart circle[r="3"]{transform-box:fill-box;transform-origin:center;animation:beacon 3.8s infinite ease-in-out alternate}
+#intro .chart circle:nth-child(2n){animation-delay:-2.3s}
+#intro .chart circle:nth-child(3n){animation-delay:-4s}
+@keyframes beacon{from{opacity:.46;transform:scale(.75)}to{opacity:1;transform:scale(1.36)}}
+@media(min-width:791px) and (max-width:1080px){#intro .node span{font-size:16px}#intro .node[data-id=ai] span{white-space:normal;width:120px}#intro .actions button{padding:10px 13px}#intro .actions{gap:9px}}
+@media(max-width:790px){#firstSky{background-position:72% center}#intro{display:flex;flex-direction:column;align-items:stretch;width:87%;gap:16px}#intro h1{font-size:clamp(42px,11vw,68px);margin:12px 0 15px}#intro .lead{font-size:16px;line-height:1.45}#intro .actions{margin-top:16px;gap:9px}#intro .actions button{font-size:14px;padding:10px 13px}#intro .coords{margin-top:16px}#starmap{transform:none}#intro .map{width:min(84%,36vh,340px);min-width:0;margin:6px auto 30px}#intro .node svg{width:40px;padding:8px}#intro .node span{font-size:15px;top:calc(100% + 8px)}#intro .node[data-id=ai] span{width:90px;white-space:normal;font-size:14px}#intro .secret svg{width:46px}}
+@media(max-height:680px) and (min-width:791px){#intro h1{font-size:min(6.6vw,10vh);margin:12px 0 16px}#intro .actions,#intro .coords{margin-top:14px}#intro .actions button{padding:9px 16px}#intro .map{min-width:300px}}
+</style><div id="firstSky" aria-hidden="true"><i style="left:40%;top:5%;--size:3px;--speed:4s;--offset:-0.00s"></i><i style="left:77%;top:48%;--size:4px;--speed:4.72s;--offset:-0.89s"></i><i style="left:55%;top:30%;--size:5px;--speed:5.4399999999999995s;--offset:-1.78s"></i><i style="left:92%;top:12%;--size:6px;--speed:6.16s;--offset:-2.67s"></i><i style="left:70%;top:55%;--size:7px;--speed:6.88s;--offset:-3.56s"></i><i style="left:48%;top:37%;--size:8px;--speed:7.6s;--offset:-4.45s"></i><i style="left:85%;top:19%;--size:3px;--speed:8.32s;--offset:-5.34s"></i><i style="left:63%;top:62%;--size:4px;--speed:4s;--offset:-6.23s"></i><i style="left:41%;top:44%;--size:5px;--speed:4.72s;--offset:-7.12s"></i><i style="left:78%;top:26%;--size:6px;--speed:5.4399999999999995s;--offset:-8.01s"></i><i style="left:56%;top:8%;--size:7px;--speed:6.16s;--offset:-8.90s"></i><i style="left:93%;top:51%;--size:8px;--speed:6.88s;--offset:-9.79s"></i><i style="left:71%;top:33%;--size:3px;--speed:7.6s;--offset:-10.68s"></i><i style="left:49%;top:15%;--size:4px;--speed:8.32s;--offset:-11.57s"></i><i style="left:86%;top:58%;--size:5px;--speed:4s;--offset:-12.46s"></i><i style="left:64%;top:40%;--size:6px;--speed:4.72s;--offset:-13.35s"></i><i style="left:42%;top:22%;--size:7px;--speed:5.4399999999999995s;--offset:-14.24s"></i><i style="left:79%;top:65%;--size:8px;--speed:6.16s;--offset:-15.13s"></i><i style="left:57%;top:47%;--size:3px;--speed:6.88s;--offset:-16.02s"></i><i style="left:94%;top:29%;--size:4px;--speed:7.6s;--offset:-16.91s"></i><i style="left:72%;top:11%;--size:5px;--speed:8.32s;--offset:-17.80s"></i><i style="left:50%;top:54%;--size:6px;--speed:4s;--offset:-18.69s"></i><i style="left:87%;top:36%;--size:7px;--speed:4.72s;--offset:-19.58s"></i><i style="left:65%;top:18%;--size:8px;--speed:5.4399999999999995s;--offset:-20.47s"></i><i style="left:43%;top:61%;--size:3px;--speed:6.16s;--offset:-21.36s"></i><i style="left:80%;top:43%;--size:4px;--speed:6.88s;--offset:-22.25s"></i><i style="left:58%;top:25%;--size:5px;--speed:7.6s;--offset:-23.14s"></i><i style="left:95%;top:7%;--size:6px;--speed:8.32s;--offset:-24.03s"></i><i style="left:73%;top:50%;--size:7px;--speed:4s;--offset:-24.92s"></i><i style="left:51%;top:32%;--size:8px;--speed:4.72s;--offset:-25.81s"></i><i style="left:88%;top:14%;--size:3px;--speed:5.4399999999999995s;--offset:-26.70s"></i><i style="left:66%;top:57%;--size:4px;--speed:6.16s;--offset:-27.59s"></i><i style="left:44%;top:39%;--size:5px;--speed:6.88s;--offset:-28.48s"></i><i style="left:81%;top:21%;--size:6px;--speed:7.6s;--offset:-29.37s"></i><i style="left:59%;top:64%;--size:7px;--speed:8.32s;--offset:-30.26s"></i><i style="left:96%;top:46%;--size:8px;--speed:4s;--offset:-31.15s"></i><i style="left:74%;top:28%;--size:3px;--speed:4.72s;--offset:-32.04s"></i><i style="left:52%;top:10%;--size:4px;--speed:5.4399999999999995s;--offset:-32.93s"></i><i style="left:89%;top:53%;--size:5px;--speed:6.16s;--offset:-33.82s"></i><i style="left:67%;top:35%;--size:6px;--speed:6.88s;--offset:-34.71s"></i><i style="left:45%;top:17%;--size:7px;--speed:7.6s;--offset:-35.60s"></i><i style="left:82%;top:60%;--size:8px;--speed:8.32s;--offset:-36.49s"></i><i style="left:60%;top:42%;--size:3px;--speed:4s;--offset:-37.38s"></i><i style="left:97%;top:24%;--size:4px;--speed:4.72s;--offset:-38.27s"></i></div><div id="dust" aria-hidden="true"></div><svg width="0" height="0" style="position:absolute"><symbol id="sun" viewBox="0 0 80 80"><path d="M40 0L45 33L66 14L47 35L80 40L47 45L66 66L45 47L40 80L35 47L14 66L33 45L0 40L33 35L14 14L35 33Z"/><circle cx="40" cy="40" r="25" stroke="#efcb86" fill="none"/></symbol></svg>
 <div id="portfolio"><header><a class="brand" href="#uvod" data-go="0"><svg class="star" viewBox="0 0 80 80"><use href="#sun"/></svg>MŠ</a>
 <nav><button data-go="1">Moje svety</button><button data-go="2">Aktuálne</button><button data-go="3">Portfólio</button><button data-go="5">O mne</button><button data-go="6">Články</button><button data-go="7">Kontakt</button></nav>
 <button class="outline" aria-label="Profesijný profil" title="Profesijný profil" data-id="profil"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor"><path d="M2 1H11L16 6V19H2ZM11 1V6H16M5 10H13M5 14H12"/></svg>Profesijný profil</button><div class="langs"><a hreflang="sk" lang="sk" id="sk" href="?lang=sk" aria-label="Slovenčina">SK</a><span> / </span><a hreflang="en" lang="en" id="en" href="?lang=en" aria-label="English">EN</a></div></header>
 <div id="track" role="region" aria-label="Cesta portfóliom">
-<article class="slide"><div class="copy"><div class="eyebrow">IT špecialistka · Bratislava</div>
+<article class="slide"><div id="intro"><div class="copy"><div class="eyebrow">IT špecialistka · Bratislava</div>
 <h1>Monika<span>Šušoliaková</span></h1>
-<p class="lead">Rada prichádzam na to, ako veci fungujú. Ešte radšej mám chvíľu, keď moje riešenie niekomu uľahčí deň.</p>
-<div class="actions"><button class="primary" data-go="1"><svg viewBox="0 0 80 80"><use href="#sun"/></svg>Objaviť moje svety</button></div></div></article>
+<p class="lead">Skúmam, ako veci fungujú a čo by sa dalo robiť lepšie. Prepájam vývoj softvéru, analýzu dát a prácu s ľuďmi.</p>
+<div class="actions"><button class="primary" data-go="3">Moje projekty</button><button class="outline" data-go="4">Ako pracujem</button></div><div class="coords">48° 09′ N <span aria-hidden="true">✦</span> 17° 07′ E</div></div><div id="starmap"></div></div></article>
 <article class="slide" inert><div id="atlas"><div class="copy"><small>Mapa schopností</small><h2>Čo všetko<br><em>prepájam</em></h2><p>Pri vývoji softvéru aj v komunitnej záhrade začínam rovnako. Pýtam sa ľudí, čo im chýba a čo by im pomohlo.</p><br><p>Každá hviezda ukrýva kúsok mojej práce.</p></div>
 <div class="map" aria-label="Mapa schopností"><svg class="chart" viewBox="0 0 520 500" aria-hidden="true"><g fill="none" stroke="#f6d692" stroke-width=".8"><g opacity=".44"><circle cx="260" cy="250" r="197"/><circle cx="260" cy="250" r="202" stroke-dasharray="1 6"/><circle cx="260" cy="250" r="128" stroke-dasharray="2 7"/><circle cx="260" cy="250" r="53"/><circle cx="260" cy="250" r="60" stroke-dasharray="1 4"/></g>
 <path opacity=".72" d="M78 175L147 137L260 53L337 118L442 175L420 284L376 410L282 387L144 410L110 308ZM78 175L170 213L260 250L260 53M260 250L345 224L442 175M260 250L216 328L144 410M260 250L323 315L376 410"/></g><g fill="#ffe5ae" style="filter:drop-shadow(0 0 4px gold)" id="points"></g></svg>
@@ -124,10 +152,10 @@ p,.lead{font-size:17px;line-height:1.5}
 <nav><button data-go="1">My worlds</button><button data-go="2">Current work</button><button data-go="3">Portfolio</button><button data-go="5">About me</button><button data-go="6">Articles</button><button data-go="7">Contact</button></nav>
 <button class="outline" aria-label="Professional profile" title="Professional profile" data-id="profil"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor"><path d="M2 1H11L16 6V19H2ZM11 1V6H16M5 10H13M5 14H12"/></svg>Professional profile</button><div class="langs"><a hreflang="sk" lang="sk" id="sk" href="?lang=sk" aria-label="Slovenčina">SK</a><span> / </span><a hreflang="en" lang="en" id="en" href="?lang=en" aria-label="English">EN</a></div></header>
 <div id="track" role="region" aria-label="Portfolio journey">
-<article class="slide"><div class="copy"><div class="eyebrow">IT specialist · Bratislava</div>
+<article class="slide"><div id="intro"><div class="copy"><div class="eyebrow">IT specialist · Bratislava</div>
 <h1>Monika<span>Šušoliaková</span></h1>
-<p class="lead">I love figuring out how things work. Even better is the moment something I’ve built makes someone’s day a little easier.</p>
-<div class="actions"><button class="primary" data-go="1"><svg viewBox="0 0 80 80"><use href="#sun"/></svg>Explore my worlds</button></div></div></article>
+<p class="lead">I explore how things work and how they could work better. My work brings together software development, data analysis and collaboration.</p>
+<div class="actions"><button class="primary" data-go="3">My projects</button><button class="outline" data-go="4">How I work</button></div><div class="coords">48° 09′ N <span aria-hidden="true">✦</span> 17° 07′ E</div></div><div id="starmap"></div></div></article>
 <article class="slide" inert><div id="atlas"><div class="copy"><small>Skills map</small><h2>How it all<br><em>fits together</em></h2><p>Whether I’m building software or working in our community garden, I start by asking people what’s missing and what would make their lives easier.</p><br><p>Choose a star to explore a different part of my work.</p></div>
 <div class="map" aria-label="Skills map"><svg class="chart" viewBox="0 0 520 500" aria-hidden="true"><g fill="none" stroke="#f6d692" stroke-width=".8"><g opacity=".44"><circle cx="260" cy="250" r="197"/><circle cx="260" cy="250" r="202" stroke-dasharray="1 6"/><circle cx="260" cy="250" r="128" stroke-dasharray="2 7"/><circle cx="260" cy="250" r="53"/><circle cx="260" cy="250" r="60" stroke-dasharray="1 4"/></g>
 <path opacity=".72" d="M78 175L147 137L260 53L337 118L442 175L420 284L376 410L282 387L144 410L110 308ZM78 175L170 213L260 250L260 53M260 250L345 224L442 175M260 250L216 328L144 410M260 250L323 315L376 410"/></g><g fill="#ffe5ae" style="filter:drop-shadow(0 0 4px gold)" id="points"></g></svg>
@@ -164,6 +192,7 @@ for(let [id,label,x,y,d] of [
 ['grant','Grants',72.3,82,'M4 20Q9 5 25 2Q22 18 10 18M2 23L20 7M12 14V9M15 12H21'],
 ['ludia','Community',27.7,82,'M9 10a5 5 0 1 1 10 0a5 5 0 1 1-10 0M5 23Q5 16 14 16T23 23M6 6Q0 10 6 14M22 6Q28 10 22 14M1 21Q1 17 6 16M27 21Q27 17 22 16']
 ])$('.map').insertAdjacentHTML('beforeend','<button class="node" data-id="'+id+'" style="left:'+x+'%;top:'+y+'%"><svg viewBox="0 0 28 25"><path d="'+d+'"/></svg><span>'+label+'</span></button>')
+$('#starmap').insertAdjacentHTML('beforeend',$('#atlas .map').outerHTML.replace('id="points"','id="homepoints"'))
 document.onclick=e=>{
 let id=e.target.closest('[data-id]')?.dataset.id
 if(e.target===dlg||e.target.closest('.close'))dlg.close()
@@ -187,6 +216,7 @@ names.forEach((name,i)=>$('#rail').insertAdjacentHTML('beforeend','<button class
 function go(i){
 if(i<0||i>=slides.length)return
 current=i
+document.body.classList.toggle("home",i===0)
 for(const code of ['sk','en']){
 let link=document.getElementById(code)
 link.href='?lang='+code+'#'+routes[i]
@@ -250,6 +280,7 @@ for(let [id,label,x,y,d] of [
 ['grant','Granty',72.3,82,'M4 20Q9 5 25 2Q22 18 10 18M2 23L20 7M12 14V9M15 12H21'],
 ['ludia','Komunita',27.7,82,'M9 10a5 5 0 1 1 10 0a5 5 0 1 1-10 0M5 23Q5 16 14 16T23 23M6 6Q0 10 6 14M22 6Q28 10 22 14M1 21Q1 17 6 16M27 21Q27 17 22 16']
 ])$('.map').insertAdjacentHTML('beforeend','<button class="node" data-id="'+id+'" style="left:'+x+'%;top:'+y+'%"><svg viewBox="0 0 28 25"><path d="'+d+'"/></svg><span>'+label+'</span></button>')
+$('#starmap').insertAdjacentHTML('beforeend',$('#atlas .map').outerHTML.replace('id="points"','id="homepoints"'))
 document.onclick=e=>{
 let id=e.target.closest('[data-id]')?.dataset.id
 if(e.target===dlg||e.target.closest('.close'))dlg.close()
@@ -273,6 +304,7 @@ names.forEach((name,i)=>$('#rail').insertAdjacentHTML('beforeend','<button class
 function go(i){
 if(i<0||i>=slides.length)return
 current=i
+document.body.classList.toggle("home",i===0)
 for(const code of ['sk','en']){
 let link=document.getElementById(code)
 link.href='?lang='+code+'#'+routes[i]
