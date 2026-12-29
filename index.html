@@ -219,7 +219,7 @@ let v=$('#job').value.toLowerCase(), matches='C#|SQL|.NET|ASP.NET|SSMS|Jira|GitL
 $('#result').textContent=matches.length?'Technologies in my profile: '+matches.join(', ')+'.':'No matching technologies found. Try SQL, for example.'
 }}
 const motion=$('.motion'),slides=[...document.querySelectorAll('.slide')],names=['Home','Map','Now','Portfolio','Process','About','Articles','Contact'],routes=['uvod','mapa','aktualne','projekty','postup','o-mne','clanky','kontakt']
-const ga='',ready=/^G-[A-Z0-9]{6,16}$/.test(ga)&&location.protocol==='https:',policy=$('#policy'),key='ms.analytics.1',duration=15552000
+const ga='G-NXJ7DPQT5B',ready=/^G-[A-Z0-9]{6,16}$/.test(ga)&&location.protocol==='https:',policy=$('#policy'),key='ms.analytics.1',duration=15552000
 function preference(){try{const p=JSON.parse(localStorage.getItem(key));if(p.until>Date.now())return p.value}catch{}return ''}
 let active=false,seen=-1
 function tag(){window.dataLayer.push(arguments)}
@@ -240,9 +240,15 @@ function start(){
  window.dataLayer=window.dataLayer||[]
  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
  tag('js',new Date())
- tag('config',ga,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure',cookie_expires:duration,cookie_update:false,page_location:location.origin+'/'+routes[current],page_referrer:source})
+ const campaign={}
+ const params=new URLSearchParams(location.search)
+ for(const [k,v] of [['utm_source','campaign_source'],['utm_medium','campaign_medium'],['utm_campaign','campaign_name']]){
+ const value=params.get(k)
+ if(value&&/^[a-zA-Z0-9_-]{1,48}$/.test(value))campaign[v]=value
+ }
+ tag('config',ga,{...campaign,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure',cookie_expires:duration,cookie_update:false,page_location:location.origin+'/'+routes[current],page_referrer:source})
  const script=document.createElement('script')
- script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ga
+ script.referrerPolicy='origin';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ga
  document.head.append(script)
  view()
 }
@@ -279,7 +285,11 @@ document.addEventListener('click',e=>{
  else if(b.protocol==='https:')item=b.hostname+(b.hostname==='noviny.dubravka.sk'?b.pathname.split('/').pop():'')
  }
  if(!item)item=['prev','next','motion','close'].find(c=>b.classList.contains(c))
- if(item)event('portfolio_click',{item_name:item.slice(0,100)})
+ if(item){
+ const target=item.slice(0,100)
+ event('portfolio_click',{item_name:target,click_target:target})
+ if(['email','www.linkedin.com','github.com'].includes(item))event(item==='email'?'email_click':item==='github.com'?'github_click':'linkedin_click',{})
+ }
 },true)
 let current=0
 function pause(v){document.body.classList.toggle('paused',v);motion.textContent=v?'▷':'Ⅱ';motion.title=v?'Play animations':'Pause animations';motion.setAttribute('aria-label',motion.title)}
@@ -371,7 +381,7 @@ let v=$('#job').value.toLowerCase(), matches='C#|SQL|.NET|ASP.NET|SSMS|Jira|GitL
 $('#result').textContent=matches.length?'V mojom profile nájdeš aj '+matches.join(', ')+'.':'Nenašla som spoločný názov technológie. Skús napríklad SQL.'
 }}
 const motion=$('.motion'),slides=[...document.querySelectorAll('.slide')],names=['Úvod','Mapa','Aktuálne','Portfólio','Postup','O mne','Články','Kontakt'],routes=['uvod','mapa','aktualne','projekty','postup','o-mne','clanky','kontakt']
-const ga='',ready=/^G-[A-Z0-9]{6,16}$/.test(ga)&&location.protocol==='https:',policy=$('#policy'),key='ms.analytics.1',duration=15552000
+const ga='G-NXJ7DPQT5B',ready=/^G-[A-Z0-9]{6,16}$/.test(ga)&&location.protocol==='https:',policy=$('#policy'),key='ms.analytics.1',duration=15552000
 function preference(){try{const p=JSON.parse(localStorage.getItem(key));if(p.until>Date.now())return p.value}catch{}return ''}
 let active=false,seen=-1
 function tag(){window.dataLayer.push(arguments)}
@@ -392,9 +402,15 @@ function start(){
  window.dataLayer=window.dataLayer||[]
  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
  tag('js',new Date())
- tag('config',ga,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure',cookie_expires:duration,cookie_update:false,page_location:location.origin+'/'+routes[current],page_referrer:source})
+ const campaign={}
+ const params=new URLSearchParams(location.search)
+ for(const [k,v] of [['utm_source','campaign_source'],['utm_medium','campaign_medium'],['utm_campaign','campaign_name']]){
+ const value=params.get(k)
+ if(value&&/^[a-zA-Z0-9_-]{1,48}$/.test(value))campaign[v]=value
+ }
+ tag('config',ga,{...campaign,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_flags:'SameSite=Lax;Secure',cookie_expires:duration,cookie_update:false,page_location:location.origin+'/'+routes[current],page_referrer:source})
  const script=document.createElement('script')
- script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ga
+ script.referrerPolicy='origin';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ga
  document.head.append(script)
  view()
 }
@@ -431,7 +447,11 @@ document.addEventListener('click',e=>{
  else if(b.protocol==='https:')item=b.hostname+(b.hostname==='noviny.dubravka.sk'?b.pathname.split('/').pop():'')
  }
  if(!item)item=['prev','next','motion','close'].find(c=>b.classList.contains(c))
- if(item)event('portfolio_click',{item_name:item.slice(0,100)})
+ if(item){
+ const target=item.slice(0,100)
+ event('portfolio_click',{item_name:target,click_target:target})
+ if(['email','www.linkedin.com','github.com'].includes(item))event(item==='email'?'email_click':item==='github.com'?'github_click':'linkedin_click',{})
+ }
 },true)
 let current=0
 function pause(v){document.body.classList.toggle('paused',v);motion.textContent=v?'▷':'Ⅱ';motion.title=v?'Spustiť animácie':'Pozastaviť animácie';motion.setAttribute('aria-label',motion.title)}
